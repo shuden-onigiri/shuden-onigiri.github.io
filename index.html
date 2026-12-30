@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>終電おにぎり</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="満員電車で、おにぎりが海苔になるまで走るゲーム。終点はありません。">
+<meta property="og:title" content="終電おにぎり">
+<meta property="og:description" content="満員電車で、おにぎりが海苔になるまで走るゲーム。終点はありません。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://shuden-onigiri.github.io/card%202.png">
+<meta name="twitter:card" content="summary_large_image">
+</head><body style="background:#070908">
+<script>
+fetch('index%202.html').then(r=>r.text()).then(t=>{
+t=t.replace('src="index.js"','src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"').replaceAll('"icon.png"','"icon%202.png"');
+document.open();document.write(t);document.close()})
+</script></body></html>
