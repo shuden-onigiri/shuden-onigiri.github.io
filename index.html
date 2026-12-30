@@ -9,8 +9,40 @@
 <meta property="og:image" content="https://shuden-onigiri.github.io/card%202.png">
 <meta name="twitter:card" content="summary_large_image">
 </head><body style="background:#070908">
-<script>
-fetch('index%202.html').then(r=>r.text()).then(t=>{
-t=t.replace('src="index.js"','src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"').replaceAll('"icon.png"','"icon%202.png"');
-document.open();document.write(t);document.close()})
-</script></body></html>
+<script type="text/plain" id="ranking">
+<style>
+#rkb{position:fixed;left:14px;bottom:14px;min-height:44px;background:#0008;color:#f4f1e8;border:0;padding:0 14px;font-size:14px;z-index:2}
+#rks{display:flex;gap:8px;margin-top:10px}#rks input{flex:1;min-width:0;height:48px;padding:0 12px;border:1px solid #f4f1e899;border-radius:2px;background:#000a;color:#f4f1e8;font-family:inherit;font-weight:600;font-size:16px;user-select:text;-webkit-user-select:text}
+#rks button{background:#b5262b;color:#fff;border:0;padding:0 16px;font-weight:800;font-size:16px;white-space:nowrap}#rks button:disabled{opacity:.5}
+#rkm{font-size:15px;margin:8px 0 0!important}#rkm:empty{display:none}
+#rk{position:fixed;inset:0;z-index:5;background:#070908f2;padding:22px 18px;overflow-y:auto}
+#rk>div{max-width:440px;margin:auto}#rk h2{font-size:30px;font-weight:800;margin:0 0 12px}
+#rk ol{list-style:none;margin:0 0 18px;padding:0}#rk li{display:flex;gap:12px;padding:9px 2px;border-bottom:1px solid #f4f1e826;font-size:17px;align-items:baseline}
+#rk li i{font-style:normal;width:2em;text-align:right;opacity:.7}#rk li span{flex:1;overflow-wrap:anywhere}#rk li:nth-child(-n+3){font-size:21px;font-weight:800}
+#rk button{width:100%;background:#f4f1e8;color:#111;border:0;font-weight:800;font-size:17px}
+</style>
+<button id="rkb">ランキング</button>
+<div id="rk" hidden><div><h2>ランキング</h2><ol id="rkl"></ol><button id="rkc">閉じる</button></div></div>
+<script>{
+const API='https://ameuuakhddehtfasvwpt.supabase.co/rest/v1/rpc/',KEY='sb_publishable_f2LJayduNq--5NVM2o1fpA_6dLywGOT',$=i=>document.getElementById(i);
+const call=async(f,b={})=>{const r=await fetch(API+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b),signal:AbortSignal.timeout?.(10000)});if(!r.ok)throw 0;return r.json()};
+const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let me=ls.get('onigiri-player');if(!me){me=crypto.randomUUID();ls.set('onigiri-player',me)}
+const form=document.createElement('form');form.id='rks';form.hidden=true;form.innerHTML='<input id="rkn" maxlength="10" autocomplete="off" placeholder="ニックネーム" aria-label="ニックネーム"><button>載せる</button>';
+const msg=document.createElement('p');msg.id='rkm';$('copy').after(form,msg);
+const inp=$('rkn'),btn=form.querySelector('button');inp.value=ls.get('onigiri-name')||'';
+for(const n of['keydown','keyup'])inp.addEventListener(n,e=>e.stopPropagation());
+let run=null,last='';
+setInterval(()=>{const m=window.onigiri?.g.mode;
+  $('rkb').hidden=$('panel').hidden;
+  if(m===last)return;last=m;
+  if(m==='wait'){form.hidden=true;msg.textContent='';run=call('start_run').catch(()=>null)}
+  if(m==='end'){form.hidden=false;btn.disabled=false}},60);
+form.onsubmit=async e=>{e.preventDefault();inp.blur();btn.disabled=true;msg.textContent='載せています…';
+  try{const id=await run;if(!id)throw 0;const r=await call('submit_score',{p_run:id,p_player:me,p_name:inp.value,p_m:Math.floor(onigiri.g.d)});
+    ls.set('onigiri-name',inp.value.trim());form.hidden=true;msg.textContent=`全国${r.rank}位（${r.total}人中・自己最高${r.best}m）`}
+  catch{msg.textContent='ランキングに載せられませんでした。もう一度乗ると、また挑戦できます。'}};
+$('rkb').onclick=async()=>{const l=$('rkl');$('rk').hidden=false;l.textContent='読み込み中…';
+  try{const a=await call('top_scores');l.textContent=a.length?'':'まだ誰もいません。最初の乗客になれます。';
+    a.forEach((s,i)=>{const li=document.createElement('li');for(const[t,v]of[['i',i+1],['span',s.name],['b',s.m+'m']]){const e=document.createElement(t);e.textContent=v;li.append(e)}l.append(li)})}
+  catch{l.textContent='ランキングを読み込め
