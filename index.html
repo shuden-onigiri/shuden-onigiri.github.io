@@ -45,4 +45,14 @@ form.onsubmit=async e=>{e.preventDefault();inp.blur();btn.disabled=true;msg.text
 $('rkb').onclick=async()=>{const l=$('rkl');$('rk').hidden=false;l.textContent='読み込み中…';
   try{const a=await call('top_scores');l.textContent=a.length?'':'まだ誰もいません。最初の乗客になれます。';
     a.forEach((s,i)=>{const li=document.createElement('li');for(const[t,v]of[['i',i+1],['span',s.name],['b',s.m+'m']]){const e=document.createElement(t);e.textContent=v;li.append(e)}l.append(li)})}
-  catch{l.textContent='ランキングを読み込め
+  catch{l.textContent='ランキングを読み込めませんでした。'}};
+$('rkc').onclick=()=>{$('rk').hidden=true};
+}<\/script>
+</script>
+<script>
+fetch('index%202.html').then(r=>r.text()).then(t=>{
+t=t.replace('src="index.js"','src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"').replaceAll('"icon.png"','"icon%202.png"');
+const k=document.getElementById('ranking').textContent.replace('<\\/script>','</'+'script>');
+t=t.replace('</body>',()=>k+'</body>');
+document.open();document.write(t);document.close()})
+</script></body></html>
